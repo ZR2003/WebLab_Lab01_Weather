@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karachi Weather Forecast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .student-info {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .student-info p {
+            margin: 5px 0;
+            font-size: 1.1rem;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .description {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .weather-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .current-weather {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .temp-section {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .temp {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .weather-icon {
+            font-size: 5rem;
+            margin: 15px 0;
+        }
+        
+        .details-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 10px;
+        }
+        
+        .detail-item i {
+            font-size: 1.5rem;
+        }
+        
+        .forecast {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 10px 5px;
+        }
+        
+        .forecast-item {
+            flex: 0 0 auto;
+            width: 130px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+        }
+        
+        .forecast-day {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .forecast-icon {
+            font-size: 2.5rem;
+            margin: 10px 0;
+        }
+        
+        .forecast-temp {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .last-updated {
+            text-align: center;
+            margin-top: 20px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .current-weather {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .temp {
+                font-size: 3rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Student Information -->
+        <div class="student-info">
+            <p><strong>Name:</strong> Zainab Rashid</p>
+            <p><strong>Enrollment No:</strong> 037</p>
+            <p><strong>Class:</strong> BSCS - 6B</p>
+        </div>
+        
+        <header>
+            <h1><i class="fas fa-cloud-sun"></i> Karachi Weather</h1>
+            <p class="description">Real-time weather forecast for Karachi, Pakistan</p>
+        </header>
+        
+        <div class="weather-card">
+            <div class="current-weather">
+                <div class="temp-section">
+                    <h2 id="city-name">Karachi, Pakistan</h2>
+                    <div class="weather-icon">
+                        <i class="fas fa-sun" id="weather-icon"></i>
+                    </div>
+                    <div class="temp" id="temperature">32°C</div>
+                    <div id="weather-description">Sunny</div>
+                </div>
+                
+                <div class="details-section">
+                    <h3>Weather Details</h3>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <i class="fas fa-temperature-high"></i>
+                            <div>
+                                <div>Feels Like</div>
+                                <div id="feels-like">35°C</div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-tint"></i>
+                            <div>
+                                <div>Humidity</div>
+                                <div id="humidity">65%</div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-wind"></i>
+                            <div>
+                                <div>Wind Speed</div>
+                                <div id="wind-speed">12 km/h</div>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                            <div>
+                                <div>Pressure</div>
+                                <div id="pressure">1012 hPa</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="weather-card">
+            <h2>5-Day Forecast</h2>
+            <div class="forecast" id="forecast-container">
+                <!-- Forecast items will be generated here -->
+            </div>
+        </div>
+        
+        <div class="last-updated">
+            Last updated: <span id="update-time"></span>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const cityName = document.getElementById('city-name');
+        const temperature = document.getElementById('temperature');
+        const weatherIcon = document.getElementById('weather-icon');
+        const weatherDescription = document.getElementById('weather-description');
+        const feelsLike = document.getElementById('feels-like');
+        const humidity = document.getElementById('humidity');
+        const windSpeed = document.getElementById('wind-speed');
+        const pressure = document.getElementById('pressure');
+        const forecastContainer = document.getElementById('forecast-container');
+        const updateTime = document.getElementById('update-time');
+        
+        // Set last updated time
+        function setUpdateTime() {
+            const now = new Date();
+            updateTime.textContent = now.toLocaleTimeString();
+        }
+        
+        // Weather icons mapping
+        const weatherIcons = {
+            'clear': 'fa-sun',
+            'clouds': 'fa-cloud',
+            'rain': 'fa-cloud-rain',
+            'drizzle': 'fa-cloud-drizzle',
+            'thunderstorm': 'fa-bolt',
+            'snow': 'fa-snowflake',
+            'mist': 'fa-smog',
+            'smoke': 'fa-smog',
+            'haze': 'fa-smog',
+            'dust': 'fa-smog',
+            'fog': 'fa-smog',
+            'sand': 'fa-smog',
+            'ash': 'fa-smog',
+            'squall': 'fa-wind',
+            'tornado': 'fa-tornado'
+        };
+        
+        // Get weather icon class
+        function getWeatherIcon(condition) {
+            condition = condition.toLowerCase();
+            for (const key in weatherIcons) {
+                if (condition.includes(key)) {
+                    return weatherIcons[key];
+                }
+            }
+            return 'fa-cloud';
+        }
+        
+        // Generate forecast items
+        function generateForecast() {
+            // Clear previous forecast
+            forecastContainer.innerHTML = '';
+            
+            // Get the next 5 days
+            const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const today = new Date();
+            const forecasts = [
+                { temp: 33, condition: 'Clear', description: 'Sunny' },
+                { temp: 32, condition: 'Partly Cloudy', description: 'Partly Cloudy' },
+                { temp: 31, condition: 'Clouds', description: 'Cloudy' },
+                { temp: 30, condition: 'Rain', description: 'Light Rain' },
+                { temp: 32, condition: 'Clear', description: 'Sunny' }
+            ];
+            
+            forecasts.forEach((forecast, index) => {
+                const nextDay = new Date(today);
+                nextDay.setDate(today.getDate() + index);
+                const dayName = daysOfWeek[nextDay.getDay()];
+                
+                const iconClass = getWeatherIcon(forecast.condition);
+                
+                const forecastItem = document.createElement('div');
+                forecastItem.className = 'forecast-item';
+                forecastItem.innerHTML = `
+                    <div class="forecast-day">${dayName}</div>
+                    <div class="forecast-icon"><i class="fas ${iconClass}"></i></div>
+                    <div class="forecast-condition">${forecast.description}</div>
+                    <div class="forecast-temp">${forecast.temp}°C</div>
+                `;
+                forecastContainer.appendChild(forecastItem);
+            });
+        }
+        
+        // Update weather data
+        function updateWeatherData() {
+            // In a real application, you would fetch this data from a weather API
+            // For this example, we're using mock data for Karachi
+            
+            const weatherData = {
+                city: 'Karachi',
+                country: 'Pakistan',
+                temp: 32,
+                feels_like: 35,
+                humidity: 65,
+                wind_speed: 12,
+                pressure: 1012,
+                condition: 'Clear',
+                description: 'Sunny'
+            };
+            
+            // Update DOM with weather data
+            cityName.textContent = `${weatherData.city}, ${weatherData.country}`;
+            temperature.textContent = `${weatherData.temp}°C`;
+            feelsLike.textContent = `${weatherData.feels_like}°C`;
+            humidity.textContent = `${weatherData.humidity}%`;
+            windSpeed.textContent = `${weatherData.wind_speed} km/h`;
+            pressure.textContent = `${weatherData.pressure} hPa`;
+            weatherDescription.textContent = weatherData.description;
+            
+            // Set weather icon
+            const iconClass = getWeatherIcon(weatherData.condition);
+            weatherIcon.className = 'fas ' + iconClass;
+            
+            // Generate forecast
+            generateForecast();
+            
+            // Update time
+            setUpdateTime();
+        }
+        
+        // Simulate API call with a delay
+        function fetchWeatherData() {
+            // Show loading state
+            cityName.textContent = 'Loading...';
+            temperature.textContent = '--°C';
+            
+            // Simulate API delay
+            setTimeout(() => {
+                updateWeatherData();
+            }, 1000);
+        }
+        
+        // Initialize the app
+        fetchWeatherData();
+        
+        // Update weather every 5 minutes (simulated)
+        setInterval(fetchWeatherData, 300000);
+    </script>
+</body>
+</html>
